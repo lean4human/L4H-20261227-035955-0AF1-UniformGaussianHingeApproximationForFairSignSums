@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size one the two Boolean configurations have equal weight. At size zero the theorem antecedent excludes the case.",
+      "clause": "independent-fair-signs",
+      "conclusion": "The expectation in the first term is exactly the uniform average of the hinge of the signed sum.",
+      "definitions": "Each Boolean entry is mapped to a real sign by the conditional expression in the finite sum.",
+      "dependencies": "The finite cardinality is two to the sample size, so the displayed denominator matches the product probability law.",
+      "hypotheses": "The fair and independent laws are constructed by uniform averaging over the entire Cartesian power.",
+      "nonvacuity": "One free Boolean coordinate takes each sign on exactly half the configurations by flipping that coordinate.",
+      "quantifiers": "For each positive natural number the sign vector ranges over every Boolean configuration with the uniform weight.",
+      "scope_and_credit": "The independent fair signs match Appendix A, Lemma one. Their Boolean encoding is just a realization of the source law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the square root is one. The sum in the model is then either positive one or negative one.",
+      "clause": "standardized-sum",
+      "conclusion": "The standardized variable in the Lean definition has the same scaling as the source random variable.",
+      "definitions": "The ordinary sum of signs is multiplied by the inverse square root of the real cast of the sample size.",
+      "dependencies": "Use the real square root and finite summation with no dependence on the threshold in the sum itself.",
+      "hypotheses": "The sample size is positive, so the square root is positive and its reciprocal is defined as intended.",
+      "nonvacuity": "At size four the all-positive configuration gives two after normalization, verifying that the scale is not the inverse sample size.",
+      "quantifiers": "Each positive integer sample size has a separate sum over all coordinates.",
+      "scope_and_credit": "This clause formalizes the standardized sum specified in the opening line of Lemma one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Variance one is nondegenerate. The point-mass conventions for variance zero never enter the definition.",
+      "clause": "gaussian-law",
+      "conclusion": "The second expectation integrates precisely the same hinge against the standard Gaussian measure.",
+      "definitions": "Mathlib's gaussianReal takes a real mean and a nonnegative variance. The parameters are zero and one respectively.",
+      "dependencies": "The Gaussian distribution and real integral are Mathlib definitions. The source calls for a standard normal.",
+      "hypotheses": "The Gaussian mean calculation has finite moments and the hinge grows at most linearly for each threshold.",
+      "nonvacuity": "A standard Gaussian has finite first absolute moment, so the test at threshold zero gives a genuine finite expectation.",
+      "quantifiers": "The Gaussian comparator is fixed for every sample size and every threshold.",
+      "scope_and_credit": "Appendix A specifies the Gaussian comparator and credits the Stein-equation technique to Chen, Goldstein and Shao.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the threshold the test value is zero. Below it the test is zero and above it the test is the excess.",
+      "clause": "positive-part",
+      "conclusion": "Both expectations in the target use the identical real-valued positive-part function.",
+      "definitions": "The test function is the maximum of zero and the sample value minus the threshold.",
+      "dependencies": "The definition uses the ordered real maximum. The proof's crossing estimate is separate from this definition.",
+      "hypotheses": "There is no differentiability assumption at the threshold. The positive part is continuous with linear growth.",
+      "nonvacuity": "At threshold one and sample value two the test is one. At sample value zero it is zero.",
+      "quantifiers": "The threshold ranges over all real numbers, including lattice values of the sum.",
+      "scope_and_credit": "The test function is the positive part specified explicitly after the claimed inequality in Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison applies at sample size one and does not impose a large-sample cutoff.",
+      "clause": "absolute-rate",
+      "conclusion": "The error is bounded above by the absolute constant divided by the sample size.",
+      "definitions": "The absolute value is applied to the difference of the two expectations before comparison with the reciprocal rate.",
+      "dependencies": "The written proof adds the averaged smooth part and the localized hinge error, both of reciprocal sample size order.",
+      "hypotheses": "The sample size is strictly positive, which is the domain used for both the normalization and the rate.",
+      "nonvacuity": "Taking a larger positive constant preserves the inequality, so positivity of the chosen constant is harmless.",
+      "quantifiers": "One positive real constant is chosen before every positive natural sample size and every real threshold.",
+      "scope_and_credit": "The reciprocal rate comes from Silva's appendix proof, with the Gaussian Stein solution credited in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Threshold zero and thresholds at atoms are allowed. No truncation to a compact threshold interval is introduced.",
+      "clause": "threshold-uniform",
+      "conclusion": "The Lean statement gives the bound pointwise for every threshold with the same constant.",
+      "definitions": "A common bound on the individual nonnegative error values is equivalent here to the published upper bound on their supremum.",
+      "dependencies": "Use the real least upper bound property for the nonempty set of error values, or specialize the supremum bound at any value.",
+      "hypotheses": "The set of thresholds is nonempty, and an upper bound on all error values provides boundedness above.",
+      "nonvacuity": "The threshold domain contains zero for every sample size, so passing between the pointwise and supremum formulations is substantive.",
+      "quantifiers": "The real threshold is quantified inside the bound and outside neither the chosen constant nor the required sample size.",
+      "scope_and_credit": "The uniformity in the last clause is what supports conditioning on shifts in the subsequent replacement argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a25b8284d0926c07c493a898fd59dea627e8b010d0e4a0153d3dab1063336b8c",
+  "repository": "lean4human/L4H-20261227-035955-0AF1-UniformGaussianHingeApproximationForFairSignSums",
+  "reviewer_operation": "site-review-ZmMmk5_pactAimlhsUv2A0HJRO6Eo-ERorRhen0LNow",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target captures every part of Appendix A, Lemma one. The signs, scaling, standard normal and positive part agree with the fixed text. The constant bounds each threshold at each positive sample size, which is equivalent to the supremum bound. The local dependency download did not permit replaying the exact target, so this audit is a source and declaration comparison.",
+  "source_digest": "9121a21202ad54269ca57ae65e79c48303bd2c604dddcc2ac5d92a794e2ab04b",
+  "target_id": "proposition"
+}

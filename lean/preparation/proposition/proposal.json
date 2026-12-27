@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "where the \\(\\xi_j\\) are independent fair signs",
+      "id": "independent-fair-signs",
+      "lean_fragment": "(∑ signs : Fin n → Bool, silvaHinge b (silvaSpinSum n signs)) / (2 : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(W=n^{-1/2}\\sum_{j=1}^n\\xi_j\\)",
+      "id": "standardized-sum",
+      "lean_fragment": "(Real.sqrt (n : ℝ))⁻¹ * ∑ i : Fin n, if signs i then (1 : ℝ) else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be standard normal",
+      "id": "gaussian-law",
+      "lean_fragment": "∫ x, silvaHinge b x ∂(ProbabilityTheory.gaussianReal 0 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_+=\\max(x,0)",
+      "id": "positive-part",
+      "lean_fragment": "max (x - b) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is an absolute constant",
+      "id": "absolute-rate",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ), 0 < n → ∀ b : ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sup_{b\\in\\mathbb R}\\left|\\mathbb E(W-b)_+-\\mathbb E(g-b)_+\\right|\\le C/n",
+      "id": "threshold-uniform",
+      "lean_fragment": "|silvaSpinHingeMean n b - silvaGaussianHingeMean b| ≤ C / (n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0279e73f32568f6df70b2d86bf612fc469cbbb02",
+  "reading": {
+    "en": {
+      "contribution": "The uniform threshold estimate is a reusable quantitative input for replacing bounded collections of independent spin banks by Gaussian variables.",
+      "credit": "A. M. Silva gives the written proof in Appendix A. Chen, Goldstein and Shao are credited for the Stein method input cited there.",
+      "motivation": "The refinement bound in Section 6.2 needs a rate that is uniform when the other banks shift the hinge threshold.",
+      "statement": "For \\(n\\ge1\\), let \\(W=n^{-1/2}\\sum_{j=1}^n\\xi_j\\), where the \\(\\xi_j\\) are independent signs taking \\(-1\\) and \\(1\\) with equal probabilities. Let \\(g\\) be standard normal and \\(x_+=\\max(x,0)\\). There exists an absolute constant \\(C>0\\) such that for every \\(n\\ge1\\) and every \\(b\\in\\mathbb R\\), \\(\\lvert\\mathbb E (W-b)_+-\\mathbb E (g-b)_+\\rvert\\le C/n\\).",
+      "title": "Uniform Gaussian approximation for hinges of fair sign sums"
+    },
+    "zh": {
+      "contribution": "该误差界对所有阈值一致，可用于把有限个独立自旋库逐一替换为高斯变量。",
+      "credit": "书面证明出自 A. M. Silva 的附录 A。原文所用 Stein 方法的输入引自 Chen、Goldstein 和 Shao。",
+      "motivation": "第六节的网格细化界需要一个误差率，且其他自旋库引起的阈值变化不影响该率。",
+      "statement": "对每个正整数 \\(n\\)，令 \\(W=n^{-1/2}\\sum_{j=1}^n\\xi_j\\)，其中 \\(\\xi_j\\) 相互独立，且取 \\(-1\\) 和 \\(1\\) 的概率各为一半。令 \\(g\\) 服从标准正态分布，记 \\(x_+=\\max(x,0)\\)。存在绝对常数 \\(C>0\\)，使每个 \\(n\\ge1\\) 和每个 \\(b\\in\\mathbb R\\) 都满足 \\(\\lvert\\mathbb E (W-b)_+-\\mathbb E (g-b)_+\\rvert\\le C/n\\)。",
+      "title": "公平符号和的正部期望一致高斯逼近"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-035955-0AF1-UniformGaussianHingeApproximationForFairSignSums",
+  "review_scope": {
+    "boundary_cases": "At sample size one the finite sum averages the two signs. At sample size zero the antecedent is false. At any threshold equal to a lattice atom its positive-part summand is zero. Gaussian hinge expectations exist for all finite real thresholds.",
+    "correspondence": {
+      "conclusion": "A single positive real constant bounds each threshold error by that constant divided by the sample size.",
+      "correspondence": "An upper bound on the supremum gives each pointwise bound. Conversely a bound on all thresholds bounds their supremum because the error values form a nonempty set. Enlarging a source constant if needed makes it strictly positive.",
+      "definitions": "The uniform average over Boolean sign vectors realizes independent fair signs. Each vector has weight one divided by the number of sign patterns. The normal expectation is the real integral against the Mathlib mean-zero variance-one Gaussian.",
+      "hypotheses": "The only size bound is a positive integer. Every real threshold is allowed. Both laws are fixed by definitions.",
+      "reviewer": "site-review-ZmMmk5_pactAimlhsUv2A0HJRO6Eo-ERorRhen0LNow",
+      "scope": "The full scope is Lemma 1 for positive sample sizes, the two specified laws and all real thresholds. It applies regardless of the grid size or other banks.",
+      "source_statement": "Appendix A, Lemma 1 gives a uniform positive-part expectation bound for the standardized fair-sign sum against a standard normal."
+    },
+    "dependencies": "Lean 4.35.0 and the fixed Mathlib revision provide the finite sum, real square root, Gaussian law and Lebesgue integral. The target uses no project-specific assumption or private refinement result.",
+    "domains": "Natural positive sample size, real threshold, and real-valued expectations under the uniform finite product law and the standard Gaussian law.",
+    "nonvacuity": "Sample size one and threshold zero are admissible. Every positive size has a nonempty set of Boolean sign configurations. The hypotheses only specify the laws, the sample size and the threshold.",
+    "preparer": "site-publication-0279e73f32568f6df70b2d86bf612fc469cbbb02",
+    "reviewer": "site-review-ZmMmk5_pactAimlhsUv2A0HJRO6Eo-ERorRhen0LNow",
+    "source_sha256": "9121a21202ad54269ca57ae65e79c48303bd2c604dddcc2ac5d92a794e2ab04b",
+    "target_digest": "6fc3213ff2d11d8d53cf4723f41f56e2ee16b751421a184ffa1965184bcd28cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. M. Silva"
+    ],
+    "locator": "Appendix A, p. 10, Lemma 1, uniform hinge estimate",
+    "path": "README.md",
+    "prior_credit": "Silva proves Lemma 1 in Appendix A and cites Chen, Goldstein and Shao for the normal Stein equation and its solution.",
+    "revision": "0279e73f32568f6df70b2d86bf612fc469cbbb02",
+    "sha256": "9121a21202ad54269ca57ae65e79c48303bd2c604dddcc2ac5d92a794e2ab04b"
+  },
+  "source_digest": "9121a21202ad54269ca57ae65e79c48303bd2c604dddcc2ac5d92a794e2ab04b",
+  "sources": {
+    "README.md": {
+      "sha256": "9121a21202ad54269ca57ae65e79c48303bd2c604dddcc2ac5d92a794e2ab04b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef silvaHinge (b x : ℝ) : ℝ :=\n  max (x - b) 0\n\nnoncomputable def silvaSpinSum (n : ℕ) (signs : Fin n → Bool) : ℝ :=\n  (Real.sqrt (n : ℝ))⁻¹ * ∑ i : Fin n, if signs i then (1 : ℝ) else -1\n\nnoncomputable def silvaSpinHingeMean (n : ℕ) (b : ℝ) : ℝ :=\n  (∑ signs : Fin n → Bool, silvaHinge b (silvaSpinSum n signs)) / (2 : ℝ) ^ n\n\nnoncomputable def silvaGaussianHingeMean (b : ℝ) : ℝ :=\n  ∫ x, silvaHinge b x ∂(ProbabilityTheory.gaussianReal 0 1)\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ), 0 < n → ∀ b : ℝ,\n    |silvaSpinHingeMean n b - silvaGaussianHingeMean b| ≤ C / (n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "6fc3213ff2d11d8d53cf4723f41f56e2ee16b751421a184ffa1965184bcd28cf"
+  },
+  "target_id": "proposition"
+}
