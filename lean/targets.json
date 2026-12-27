@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-035955-0AF1-UniformGaussianHingeApproximationForFairSignSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6fc3213ff2d11d8d53cf4723f41f56e2ee16b751421a184ffa1965184bcd28cf",
+      "source": {
+        "revision": "0279e73f32568f6df70b2d86bf612fc469cbbb02",
+        "path": "README.md",
+        "sha256": "9121a21202ad54269ca57ae65e79c48303bd2c604dddcc2ac5d92a794e2ab04b",
+        "authors": [
+          "A. M. Silva"
+        ],
+        "locator": "Appendix A, p. 10, Lemma 1, uniform hinge estimate",
+        "prior_credit": "Silva proves Lemma 1 in Appendix A and cites Chen, Goldstein and Shao for the normal Stein equation and its solution."
+      },
+      "reading": {
+        "en": {
+          "statement": "For \\(n\\ge1\\), let \\(W=n^{-1/2}\\sum_{j=1}^n\\xi_j\\), where the \\(\\xi_j\\) are independent signs taking \\(-1\\) and \\(1\\) with equal probabilities. Let \\(g\\) be standard normal and \\(x_+=\\max(x,0)\\). There exists an absolute constant \\(C>0\\) such that for every \\(n\\ge1\\) and every \\(b\\in\\mathbb R\\), \\(\\lvert\\mathbb E (W-b)_+-\\mathbb E (g-b)_+\\rvert\\le C/n\\).",
+          "title": "Uniform Gaussian approximation for hinges of fair sign sums",
+          "value": "The uniform threshold estimate is a reusable quantitative input for replacing bounded collections of independent spin banks by Gaussian variables."
+        },
+        "zh": {
+          "statement": "对每个正整数 \\(n\\)，令 \\(W=n^{-1/2}\\sum_{j=1}^n\\xi_j\\)，其中 \\(\\xi_j\\) 相互独立，且取 \\(-1\\) 和 \\(1\\) 的概率各为一半。令 \\(g\\) 服从标准正态分布，记 \\(x_+=\\max(x,0)\\)。存在绝对常数 \\(C>0\\)，使每个 \\(n\\ge1\\) 和每个 \\(b\\in\\mathbb R\\) 都满足 \\(\\lvert\\mathbb E (W-b)_+-\\mathbb E (g-b)_+\\rvert\\le C/n\\)。",
+          "title": "公平符号和的正部期望一致高斯逼近",
+          "value": "该误差界对所有阈值一致，可用于把有限个独立自旋库逐一替换为高斯变量。"
+        }
+      }
+    }
+  }
 }
